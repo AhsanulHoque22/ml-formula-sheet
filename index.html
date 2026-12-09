@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Machine Learning: Formula sheet, weeks 1 to 11</title>
+<meta name="description" content="Every formula in the CSE 815 syllabus, weeks 1 to 11, in one page. Each formula names its week and says what the symbols mean.">
+<link rel="stylesheet" href="study/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="study/study.css">
+</head>
+<body data-page="formulas">
+
+<header class="bar">
+  <div class="wrap">
+    <a class="mark" href="#top">Formula sheet</a>
+    <div class="bar-tools">
+      <a class="home-link" href="index.html">Home</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero" aria-labelledby="h-hero">
+  <div class="wrap">
+    <h1 id="h-hero"><span>Every formula,</span><span><span class="hl">weeks one to eleven.</span></span></h1>
+    <p class="lede">One page with every formula the syllabus uses. Each box names the week, the formula, and what its symbols mean. Use the search box to find one quickly.</p>
+    <div class="actions">
+      <a class="btn" href="#w1">Week 1</a>
+      <a class="btn" href="#w4">Week 4</a>
+      <a class="btn" href="#w7">Week 7</a>
+      <a class="btn" href="#w11">Week 11</a>
+      <a class="btn" href="#excluded">Left out</a>
+    </div>
+    <p>
+      <label for="search"><strong>Search the formulas</strong></label><br>
+      <input id="search" class="search-box" type="search" placeholder="Try: sigmoid, Adam, PSI, distortion">
+      <span id="count" class="small"></span>
+    </p>
+  </div>
+</section>
+
+<!-- Week 1 -->
+<section id="w1" class="block" aria-labelledby="h-w1">
+  <div class="wrap">
+    <h2 id="h-w1">Week 1: The linear model, cost and gradient descent</h2>
+
+    <div class="formal"><p class="formal-title">Linear model (one feature)</p>
+      <div class="math">$$f_{w,b}(x) = w\,x + b$$</div>
+      <p class="small">$x$ is the input, $w$ the weight (slope), $b$ the bias (intercept), $f$ the prediction.</p></div>
+
+    <div class="formal"><p class="formal-title">Squared-error cost</p>
+      <div class="math">$$J(w,b) = \frac{1}{2m}\sum_{i=1}^{m}\left(f_{w,b}(x^{(i)}) - y^{(i)}\right)^2$$</div>
+      <p class="small">$m$ is the number of training examples, $y^{(i)}$ the true answer for example $i$. The square stops positive and negative errors cancelling. The $\tfrac{1}{2}$ only makes the derivative tidier.</p></div>
+
+    <div class="formal"><p class="formal-title">Gradient of the cost with respect to w</p>
+      <div class="math">$$\frac{\partial J}{\partial w} = \frac{1}{m}\sum_{i=1}^{m}\left(f_{w,b}(x^{(i)}) - y^{(i)}\right)x^{(i)}$$</div>
+      <p class="small">The slope of the cost at the current $w$. The sign tells the direction to move.</p></div>
+
+    <div class="formal"><p class="formal-title">Gradient of the cost with respect to b</p>
+      <div class="math">$$\frac{\partial J}{\partial b} = \frac{1}{m}\sum_{i=1}^{m}\left(f_{w,b}(x^{(i)}) - y^{(i)}\right)$$</div></div>
+
+    <div class="formal"><p class="formal-title">Gradient descent update (both values change at the same time)</p>
+      <div class="math">$$w := w - \alpha\,\frac{\partial J}{\partial w}, \qquad b := b - \alpha\,\frac{\partial J}{\partial b}$$</div>
+      <p class="small">$\alpha$ is the learning rate: how big a step to take. Both gradients are computed from the old $w$ and $b$ before either is changed.</p></div>
+
+    <div class="formal"><p class="formal-title">Closed-form least squares (one feature)</p>
+      <div class="math">$$w = \frac{m\sum x^{(i)}y^{(i)} - \sum x^{(i)}\sum y^{(i)}}{m\sum (x^{(i)})^2 - \left(\sum x^{(i)}\right)^2}, \qquad b = \bar{y} - w\,\bar{x}$$</div>
+      <p class="small">Set both gradients to zero and solve. $\bar{x}$ and $\bar{y}$ are the averages of the inputs and the answers.</p></div>
+
+    <div class="formal"><p class="formal-title">Stopping test on the cost</p>
+      <div class="math">$$\frac{|J_{new} - J_{old}|}{|J_{old}|} < \epsilon$$</div>
+      <p class="small">Stop when the cost hardly changes between two iterations. $\epsilon$ is a small number such as $10^{-3}$.</p></div>
+
+    <div class="formal"><p class="formal-title">Debugging rule for the learning rate</p>
+      <div class="math">$$\alpha_{new} = \frac{\alpha_{old}}{2} \quad \text{when } J \text{ rises}$$</div>
+      <p class="small">A rising cost means the step is too big. Halve $\alpha$ and run again.</p></div>
+
+    <div class="formal"><p class="formal-title">Numerical gradient check</p>
+      <div class="math">$$\frac{\partial J}{\partial w} \approx \frac{J(w+h) - J(w-h)}{2h}$$</div>
+      <p class="small">$h$ is a tiny number such as $10^{-4}$. If this matches the analytical gradient, the gradient code is probably right.</p></div>
+
+    <div class="formal"><p class="formal-title">Empirical risk (average loss over the training set)</p>
+      <div class="math">$$R_{emp}(f) = \frac{1}{m}\sum_{i=1}^{m} L\big(f(x^{(i)}), y^{(i)}\big)$$</div>
+      <p class="small">$L$ is the loss for one example. Source: the solved past questions.</p></div>
+  </div>
+</section>
+
+<!-- Week 2 -->
+<section id="w2" class="block" aria-labelledby="h-w2">
+  <div class="wrap">
+    <h2 id="h-w2">Week 2: Many features, vectorization, scaling and polynomials</h2>
+
+    <div class="formal"><p class="formal-title">Multiple linear regression</p>
+      <div class="math">$$f_{w,b}(x) = w_1x_1 + w_2x_2 + \cdots + w_nx_n + b = w\cdot x + b$$</div>
+      <p class="small">$n$ is the number of features. $x_j$ is feature $j$ and $w_j$ its weight. The dot product $w\cdot x$ adds them up.</p></div>
+
+    <div class="formal"><p class="formal-title">Gradients for n features</p>
+      <div class="math">$$\frac{\partial J}{\partial w_j} = \frac{1}{m}\sum_{i=1}^{m}\left(f_{w,b}(x^{(i)}) - y^{(i)}\right)x_j^{(i)}, \qquad \frac{\partial J}{\partial b} = \frac{1}{m}\sum_{i=1}^{m}\left(f_{w,b}(x^{(i)}) - y^{(i)}\right)$$</div>
+      <p class="small">Each weight gets its own gradient, and each one uses its own feature $x_j$.</p></div>
+
+    <div class="formal"><p class="formal-title">Update for n features</p>
+      <div class="math">$$w_j := w_j - \alpha\,\frac{\partial J}{\partial w_j}\quad (j = 1,\dots,n), \qquad b := b - \alpha\,\frac{\partial J}{\partial b}$$</div></div>
+
+    <div class="formal"><p class="formal-title">Vectorized gradient</p>
+      <div class="math">$$\nabla_w J = \frac{1}{m}\,X^\top\left(\hat{y} - y\right)$$</div>
+      <p class="small">$X$ has shape $(m \times n)$, one row per example. $\hat{y} = Xw + b$ and $y$ have shape $(m)$. $X^\top$ is $X$ turned on its side.</p></div>
+
+    <div class="formal"><p class="formal-title">Normal equation (exact solution)</p>
+      <div class="math">$$w = (X^\top X)^{-1} X^\top y$$</div>
+      <p class="small">Solves the least-squares problem in one step, with no learning rate. The bias $b$ is handled by adding a column of ones to $X$. It becomes slow when $n$ is large.</p></div>
+
+    <div class="formal"><p class="formal-title">Feature scaling (three versions)</p>
+      <div class="math">$$\text{mean normalization: } x_j := \frac{x_j - \mu_j}{\max_j - \min_j} \qquad \text{z-score: } x_j := \frac{x_j - \mu_j}{\sigma_j} \qquad \text{max scaling: } x_j := \frac{x_j}{\max_j}$$</div>
+      <p class="small">$\mu_j$ is the average of feature $j$, $\sigma_j$ its standard deviation. Compute $\mu_j$ and $\sigma_j$ on the training set only, then reuse them on test data.</p></div>
+
+    <div class="formal"><p class="formal-title">Polynomial regression (still linear in the parameters)</p>
+      <div class="math">$$f(x) = w_1 x + w_2 x^2 + w_3 x^3 + b$$</div>
+      <p class="small">The features are $x$, $x^2$, $x^3$. Scale them, because their ranges differ a lot.</p></div>
+
+    <div class="formal"><p class="formal-title">Learning rate search grid</p>
+      <div class="math">$$\alpha \in \{0.001,\ 0.003,\ 0.01,\ 0.03,\ 0.1,\ 0.3,\ 1\}$$</div>
+      <p class="small">Each value is about three times the last one.</p></div>
+  </div>
+</section>
+
+<!-- Week 3 -->
+<section id="w3" class="block" aria-labelledby="h-w3">
+  <div class="wrap">
+    <h2 id="h-w3">Week 3: Logistic regression and regularization</h2>
+
+    <div class="formal"><p class="formal-title">Sigmoid function</p>
+      <div class="math">$$g(z) = \frac{1}{1 + e^{-z}}, \qquad 0 < g(z) < 1, \qquad g(0) = 0.5$$</div>
+      <p class="small">Squashes any number into a value between 0 and 1, so it can be read as a probability.</p></div>
+
+    <div class="formal"><p class="formal-title">Symmetry of the sigmoid</p>
+      <div class="math">$$g(-z) = 1 - g(z)$$</div></div>
+
+    <div class="formal"><p class="formal-title">Logistic regression model</p>
+      <div class="math">$$f_{w,b}(x) = g(w\cdot x + b) = \frac{1}{1 + e^{-(w\cdot x + b)}}$$</div>
+      <p class="small">The output is the probability that $y = 1$.</p></div>
+
+    <div class="formal"><p class="formal-title">Probabilities of the two classes</p>
+      <div class="math">$$P(y=1 \mid x) = f_{w,b}(x), \qquad P(y=0 \mid x) = 1 - f_{w,b}(x)$$</div></div>
+
+    <div class="formal"><p class="formal-title">Prediction rule and decision boundary</p>
+      <div class="math">$$\hat{y} = 1 \iff w\cdot x + b \ge 0, \qquad \text{boundary: } w\cdot x + b = 0$$</div>
+      <p class="small">The boundary is the line (or curve) where the probability is exactly 0.5.</p></div>
+
+    <div class="formal"><p class="formal-title">Loss for one example (cross-entropy)</p>
+      <div class="math">$$L(f, y) = -y\log f - (1-y)\log(1-f)$$</div>
+      <p class="small">When $y=1$ only $-\log f$ is left. When $y=0$ only $-\log(1-f)$ is left.</p></div>
+
+    <div class="formal"><p class="formal-title">Logistic cost</p>
+      <div class="math">$$J(w,b) = -\frac{1}{m}\sum_{i=1}^{m}\Big[y^{(i)}\log f^{(i)} + \big(1-y^{(i)}\big)\log\big(1-f^{(i)}\big)\Big]$$</div></div>
+
+    <div class="formal"><p class="formal-title">Gradient for logistic regression (same form as linear)</p>
+      <div class="math">$$\frac{\partial J}{\partial w_j} = \frac{1}{m}\sum_{i=1}^{m}\left(f^{(i)} - y^{(i)}\right)x_j^{(i)}, \qquad \frac{\partial J}{\partial b} = \frac{1}{m}\sum_{i=1}^{m}\left(f^{(i)} - y^{(i)}\right)$$</div>
+      <p class="small">The only difference from linear regression is that $f$ is now the sigmoid.</p></div>
+
+    <div class="formal"><p class="formal-title">Cost of an untrained model</p>
+      <div class="math">$$f = 0.5 \;\Rightarrow\; J = -\log 0.5 = \log 2 \approx 0.693$$</div>
+      <p class="small">Use this value as a sanity check at the start of training.</p></div>
+
+    <div class="formal"><p class="formal-title">Threshold chosen from error costs</p>
+      <div class="math">$$t^{*} = \frac{C_{FP}}{C_{FP} + C_{FN}}$$</div>
+      <p class="small">Predict positive when $f \ge t^{*}$. $C_{FP}$ is the cost of a false alarm, $C_{FN}$ the cost of a miss.</p></div>
+
+    <div class="formal"><p class="formal-title">Regularized linear cost</p>
+      <div class="math">$$J(w,b) = \frac{1}{2m}\sum_{i=1}^{m}\left(f^{(i)} - y^{(i)}\right)^2 + \frac{\lambda}{2m}\sum_{j=1}^{n} w_j^2$$</div>
+      <p class="small">$\lambda$ sets how strongly large weights are punished. The bias $b$ is not penalized.</p></div>
+
+    <div class="formal"><p class="formal-title">Regularized logistic cost</p>
+      <div class="math">$$J(w,b) = -\frac{1}{m}\sum_{i=1}^{m}\Big[y^{(i)}\log f^{(i)} + \big(1-y^{(i)}\big)\log\big(1-f^{(i)}\big)\Big] + \frac{\lambda}{2m}\sum_{j=1}^{n} w_j^2$$</div></div>
+
+    <div class="formal"><p class="formal-title">Regularized gradient</p>
+      <div class="math">$$\frac{\partial J}{\partial w_j} = \frac{1}{m}\sum_{i=1}^{m}\left(f^{(i)} - y^{(i)}\right)x_j^{(i)} + \frac{\lambda}{m}\,w_j, \qquad \frac{\partial J}{\partial b} = \frac{1}{m}\sum_{i=1}^{m}\left(f^{(i)} - y^{(i)}\right)$$</div></div>
+
+    <div class="formal"><p class="formal-title">Weight decay form of the update</p>
+      <div class="math">$$w_j := \left(1 - \frac{\alpha\lambda}{m}\right) w_j - \alpha\,\frac{\partial J_{fit}}{\partial w_j}$$</div>
+      <p class="small">Each step shrinks $w_j$ a little before the usual gradient step. $J_{fit}$ is the cost without the penalty term.</p></div>
+
+    <div class="formal"><p class="formal-title">Circular boundary from squared features</p>
+      <div class="math">$$z = w_1x_1^2 + w_2x_2^2 + b, \qquad w = [1,\,1],\ b = -4 \;\Rightarrow\; x_1^2 + x_2^2 = 4$$</div></div>
+  </div>
+</section>
+
+<!-- Week 4 -->
+<section id="w4" class="block" aria-labelledby="h-w4">
+  <div class="wrap">
+    <h2 id="h-w4">Week 4: Neural networks and forward propagation</h2>
+
+    <div class="formal"><p class="formal-title">One artificial neuron</p>
+      <div class="math">$$z = w\cdot x + b, \qquad a = g(z)$$</div>
+      <p class="small">A single sigmoid neuron is exactly logistic regression.</p></div>
+
+    <div class="formal"><p class="formal-title">Unit $j$ in layer $l$</p>
+      <div class="math">$$a_j^{[l]} = g\!\left(w_j^{[l]}\cdot a^{[l-1]} + b_j^{[l]}\right), \qquad a^{[0]} = x$$</div>
+      <p class="small">$a^{[l-1]}$ is the output of the previous layer. $w_j^{[l]}$ and $b_j^{[l]}$ belong to unit $j$ of layer $l$.</p></div>
+
+    <div class="formal"><p class="formal-title">Whole layer in matrix form</p>
+      <div class="math">$$A^{[l]} = g\!\left(A^{[l-1]}\,W^{[l]} + b^{[l]}\right), \qquad A^{[0]} = X$$</div>
+      <p class="small">Each row of $X$ is one example. The weights of unit $j$ are column $j$ of $W$. The bias is added to every row.</p></div>
+
+    <div class="formal"><p class="formal-title">Matrix product and its shape</p>
+      <div class="math">$$(AB)_{ij} = \sum_{k=1}^{n} A_{ik}B_{kj}, \qquad (m \times n)(n \times p) \to (m \times p)$$</div>
+      <p class="small">The inner sizes must match, and the result takes the outer sizes.</p></div>
+
+    <div class="formal"><p class="formal-title">Parameter count of one layer</p>
+      <div class="math">$$\text{parameters} = n_{in}\times n_{out} + n_{out}$$</div>
+      <p class="small">$n_{in}$ inputs, $n_{out}$ units. Each unit has one weight per input and one bias. Example: a $64 \to 25$ layer has $64 \cdot 25 + 25 = 1625$ parameters.</p></div>
+
+    <div class="formal"><p class="formal-title">The network as a composition</p>
+      <div class="math">$$f(x) = g^{[3]}\!\left(g^{[2]}\!\left(g^{[1]}(x)\right)\right)$$</div>
+      <p class="small">Forward propagation evaluates these layers one after another. Training needs more, covered in Week 5.</p></div>
+  </div>
+</section>
+
+<!-- Week 5 -->
+<section id="w5" class="block" aria-labelledby="h-w5">
+  <div class="wrap">
+    <h2 id="h-w5">Week 5: Training, activations, softmax, Adam and convolution</h2>
+
+    <div class="formal"><p class="formal-title">Gradient step for any layer</p>
+      <div class="math">$$W^{[l]} := W^{[l]} - \alpha\,\frac{\partial J}{\partial W^{[l]}}, \qquad b^{[l]} := b^{[l]} - \alpha\,\frac{\partial J}{\partial b^{[l]}}$$</div></div>
+
+    <div class="formal"><p class="formal-title">Binary cross-entropy loss</p>
+      <div class="math">$$L\big(f(x), y\big) = -y\log f(x) - (1-y)\log\big(1-f(x)\big)$$</div></div>
+
+    <div class="formal"><p class="formal-title">Squared-error loss (regression)</p>
+      <div class="math">$$L = \tfrac{1}{2}\big(f(x) - y\big)^2$$</div></div>
+
+    <div class="formal"><p class="formal-title">ReLU and linear activations</p>
+      <div class="math">$$\text{ReLU: } g(z) = \max(0, z) = \begin{cases} 0 & z < 0 \\ z & z \ge 0 \end{cases} \qquad \text{linear: } g(z) = z$$</div></div>
+
+    <div class="formal"><p class="formal-title">Examples seen during training</p>
+      <div class="math">$$\text{examples seen} = m \times \text{epochs}$$</div>
+      <p class="small">One epoch is one full pass over the $m$ training examples. Example: $60\,000 \times 20 = 1\,200\,000$.</p></div>
+
+    <div class="formal"><p class="formal-title">Linear layers collapse into one linear layer</p>
+      <div class="math">$$a^{[2]} = x\,W' + b', \qquad W' = W^{[1]}W^{[2]}, \qquad b' = b^{[1]}W^{[2]} + b^{[2]}$$</div>
+      <p class="small">Without a non-linear activation, depth adds nothing.</p></div>
+
+    <div class="formal"><p class="formal-title">Softmax (several classes)</p>
+      <div class="math">$$a_j = \frac{e^{z_j}}{\sum_{k=1}^{N} e^{z_k}} = P(y = j \mid x)$$</div>
+      <p class="small">The outputs are positive and add up to 1. Every output depends on all the scores $z_k$.</p></div>
+
+    <div class="formal"><p class="formal-title">Softmax loss</p>
+      <div class="math">$$L(a, y) = -\log a_y$$</div>
+      <p class="small">$y$ is the true class. The loss is small when the true class gets a high probability.</p></div>
+
+    <div class="formal"><p class="formal-title">Two classes give back logistic regression</p>
+      <div class="math">$$a_1 = \frac{e^{z_1}}{e^{z_1} + e^{z_2}} = g(z_1 - z_2)$$</div></div>
+
+    <div class="formal"><p class="formal-title">Numerically stable log-sum-exp</p>
+      <div class="math">$$\log\sum_k e^{z_k} = c + \log\sum_k e^{z_k - c}, \qquad c = \max_k z_k$$</div>
+      <p class="small">Subtracting the largest score avoids overflow. Use this inside the softmax loss.</p></div>
+
+    <div class="formal"><p class="formal-title">Multi-label loss (one sigmoid per label)</p>
+      <div class="math">$$L = -\sum_{j=1}^{N}\Big[y_j\log a_j + (1-y_j)\log(1-a_j)\Big]$$</div>
+      <p class="small">Each label is its own yes or no question, so each output is a separate sigmoid.</p></div>
+
+    <div class="formal"><p class="formal-title">Adam optimizer</p>
+      <div class="math">$$\begin{aligned} m &\leftarrow \beta_1 m + (1-\beta_1)\,d \\ v &\leftarrow \beta_2 v + (1-\beta_2)\,d^2 \\ \hat{m} &= \frac{m}{1-\beta_1^{\,t}}, \qquad \hat{v} = \frac{v}{1-\beta_2^{\,t}} \\ w &\leftarrow w - \alpha\,\frac{\hat{m}}{\sqrt{\hat{v}} + \epsilon} \end{aligned}$$</div>
+      <p class="small">$d$ is the gradient of one parameter, $t$ the step number. Defaults: $\beta_1 = 0.9$, $\beta_2 = 0.999$, $\epsilon = 10^{-7}$, $\alpha = 10^{-3}$.</p></div>
+
+    <div class="formal"><p class="formal-title">Convolutional layer size and parameters</p>
+      <div class="math">$$\text{units} = \left\lfloor \frac{n - k}{s} \right\rfloor + 1, \qquad \text{parameters (one shared filter)} = k + 1$$</div>
+      <p class="small">$n$ is the input length, $k$ the window size, $s$ the stride. The $+1$ is the bias. Example: $n = 200$, $k = 40$, $s = 20$ gives 9 units and 41 parameters.</p></div>
+
+    <div class="formal"><p class="formal-title">Example of two ReLU units making a bump</p>
+      <div class="math">$$f(x) = 2\,r(x) - 2\,r(x-1), \qquad r = \text{ReLU}$$</div>
+      <p class="small">Flat at 0, rises with slope 2 from $x=0$ to $x=1$, then flat at 2.</p></div>
+  </div>
+</section>
+
+<!-- Week 6 -->
+<section id="w6" class="block" aria-labelledby="h-w6">
+  <div class="wrap">
+    <h2 id="h-w6">Week 6: Evaluating models and the development process</h2>
+
+    <div class="formal"><p class="formal-title">Test cost (regression)</p>
+      <div class="math">$$J_{test} = \frac{1}{2m_{test}}\sum_{i=1}^{m_{test}}\Big(f\big(x_{test}^{(i)}\big) - y_{test}^{(i)}\Big)^2$$</div>
+      <p class="small">Measured on data the model never trained on. $J_{cv}$ is the same thing on the validation set.</p></div>
+
+    <div class="formal"><p class="formal-title">Misclassification error (classification)</p>
+      <div class="math">$$\text{error} = \frac{1}{m_{test}}\sum_{i=1}^{m_{test}} \mathbb{1}\big[\hat{y}^{(i)} \ne y^{(i)}\big]$$</div>
+      <p class="small">$\mathbb{1}[\cdot]$ is 1 when the statement is true and 0 when it is false.</p></div>
+
+    <div class="formal"><p class="formal-title">Bias and variance gaps</p>
+      <div class="math">$$\text{bias gap} = J_{train} - \text{baseline}, \qquad \text{variance gap} = J_{cv} - J_{train}$$</div>
+      <p class="small">A large bias gap means underfitting. A large variance gap means overfitting. The baseline is human-level error or a simple model.</p></div>
+
+    <div class="formal"><p class="formal-title">Precision and recall</p>
+      <div class="math">$$\text{precision} = \frac{TP}{TP + FP}, \qquad \text{recall} = \frac{TP}{TP + FN}$$</div>
+      <p class="small">TP, FP, FN are true positives, false positives and false negatives.</p></div>
+
+    <div class="formal"><p class="formal-title">Accuracy (standard definition)</p>
+      <div class="math">$$\text{accuracy} = \frac{TP + TN}{TP + TN + FP + FN}$$</div>
+      <p class="small">Misleading when the classes are very unequal. Use precision, recall and F1 instead.</p></div>
+
+    <div class="formal"><p class="formal-title">F1 score</p>
+      <div class="math">$$F_1 = \frac{2PR}{P + R} = \frac{1}{\tfrac{1}{2}\left(\tfrac{1}{P} + \tfrac{1}{R}\right)}$$</div>
+      <p class="small">The harmonic mean of precision $P$ and recall $R$. It is close to the smaller of the two.</p></div>
+
+    <div class="formal"><p class="formal-title">Cost of a decision rule</p>
+      <div class="math">$$\text{cost} = C_{FP}\cdot FP + C_{FN}\cdot FN$$</div>
+      <p class="small">Example: a test costs 500 and a missed case costs 50 000, so $\text{cost} = 500\,(TP+FP) + 50\,000\,FN$.</p></div>
+  </div>
+</section>
+
+<!-- Week 7 -->
+<section id="w7" class="block" aria-labelledby="h-w7">
+  <div class="wrap">
+    <h2 id="h-w7">Week 7: K-means and anomaly detection</h2>
+
+    <div class="formal"><p class="formal-title">K-means assignment step</p>
+      <div class="math">$$c^{(i)} = \arg\min_{k}\ \big\|x^{(i)} - \mu_k\big\|^2$$</div>
+      <p class="small">Each point joins its nearest centroid. $c^{(i)}$ is the cluster of point $i$, $\mu_k$ the centroid of cluster $k$.</p></div>
+
+    <div class="formal"><p class="formal-title">K-means centroid step</p>
+      <div class="math">$$\mu_k = \frac{1}{|C_k|}\sum_{i \in C_k} x^{(i)}$$</div>
+      <p class="small">$C_k$ is the set of points in cluster $k$. The centroid is their average.</p></div>
+
+    <div class="formal"><p class="formal-title">Distortion (the cost K-means minimizes)</p>
+      <div class="math">$$J = \frac{1}{m}\sum_{i=1}^{m}\big\|x^{(i)} - \mu_{c^{(i)}}\big\|^2$$</div>
+      <p class="small">Neither step can increase $J$, so the algorithm settles on a local minimum.</p></div>
+
+    <div class="formal"><p class="formal-title">Random restarts</p>
+      <div class="math">$$P(\text{at least one success in } t \text{ runs}) = 1 - (1-p)^t, \qquad t \ge \frac{\ln(1-P_{target})}{\ln(1-p)}$$</div>
+      <p class="small">$p$ is the chance that one run finds the best clustering. Example: $p = 0.3$ and a 99% target need $t \ge 12.9$, so 13 runs.</p></div>
+
+    <div class="formal"><p class="formal-title">Image compression with K colours</p>
+      <div class="math">$$\text{bits per pixel} = \log_2 K, \qquad \text{ratio} = \frac{24}{\log_2 K}$$</div>
+      <p class="small">A 24-bit RGB pixel becomes an index of $\log_2 K$ bits. Example: $K = 16$ gives 4 bits, a ratio of 6.</p></div>
+
+    <div class="formal"><p class="formal-title">Gaussian density</p>
+      <div class="math">$$p(x;\mu,\sigma^2) = \frac{1}{\sqrt{2\pi}\,\sigma}\exp\!\left(-\frac{(x-\mu)^2}{2\sigma^2}\right)$$</div>
+      <p class="small">$\mu$ is the centre and $\sigma$ the spread. The density can be above 1 when $\sigma$ is small.</p></div>
+
+    <div class="formal"><p class="formal-title">Estimating the Gaussian from data</p>
+      <div class="math">$$\mu = \frac{1}{m}\sum_{i=1}^{m} x^{(i)}, \qquad \sigma^2 = \frac{1}{m}\sum_{i=1}^{m}\big(x^{(i)} - \mu\big)^2$$</div></div>
+
+    <div class="formal"><p class="formal-title">Density for n features (independent features)</p>
+      <div class="math">$$p(x) = \prod_{j=1}^{n} p(x_j;\mu_j,\sigma_j^2)$$</div>
+      <p class="small">The product assumes the features are independent. Fit each $\mu_j$ and $\sigma_j^2$ on normal training examples.</p></div>
+
+    <div class="formal"><p class="formal-title">Anomaly rule</p>
+      <div class="math">$$\text{flag } x \text{ as an anomaly} \iff p(x) < \varepsilon$$</div>
+      <p class="small">Choose $\varepsilon$ on a labelled validation set using precision, recall and F1.</p></div>
+
+    <div class="formal"><p class="formal-title">Decision boundary for two features (an ellipse)</p>
+      <div class="math">$$\frac{(x_1-\mu_1)^2}{\sigma_1^2} + \frac{(x_2-\mu_2)^2}{\sigma_2^2} = 2\ln\frac{1}{2\pi\sigma_1\sigma_2\,\varepsilon}$$</div></div>
+  </div>
+</section>
+
+<!-- Week 8 -->
+<section id="w8" class="block" aria-labelledby="h-w8">
+  <div class="wrap">
+    <h2 id="h-w8">Week 8: Recommender systems (Part 1, up to mean normalization)</h2>
+
+    <div class="formal"><p class="formal-title">Predicted rating</p>
+      <div class="math">$$\hat{y}^{(i,j)} = w^{(j)}\cdot x^{(i)} + b^{(j)}$$</div>
+      <p class="small">$x^{(i)}$ are the features of item $i$ (or the learned features when they are not given), $w^{(j)}$ and $b^{(j)}$ the parameters of user $j$.</p></div>
+
+    <div class="formal"><p class="formal-title">Collaborative filtering cost</p>
+      <div class="math">$$J = \frac{1}{2}\sum_{(i,j):\,r(i,j)=1}\left(w^{(j)}\cdot x^{(i)} + b^{(j)} - y^{(i,j)}\right)^2 + \frac{\lambda}{2}\sum_{j,k}\big(w_k^{(j)}\big)^2 + \frac{\lambda}{2}\sum_{i,k}\big(x_k^{(i)}\big)^2$$</div>
+      <p class="small">$r(i,j)=1$ means user $j$ rated item $i$. The two penalty terms stop the learned values from growing without limit.</p></div>
+
+    <div class="formal"><p class="formal-title">Gradient for the item features</p>
+      <div class="math">$$\frac{\partial J}{\partial x_k^{(i)}} = \sum_{j:\,r(i,j)=1}\left(w^{(j)}\cdot x^{(i)} + b^{(j)} - y^{(i,j)}\right)w_k^{(j)} + \lambda\,x_k^{(i)}$$</div></div>
+
+    <div class="formal"><p class="formal-title">Binary feedback (clicks, likes, purchases)</p>
+      <div class="math">$$P\big(y^{(i,j)}=1\big) = g\big(w^{(j)}\cdot x^{(i)} + b^{(j)}\big), \qquad L(f,y) = -y\ln f - (1-y)\ln(1-f)$$</div>
+      <p class="small">Only the pairs the user actually saw are counted. Unseen items are missing, not 0.</p></div>
+
+    <div class="formal"><p class="formal-title">Mean normalization</p>
+      <div class="math">$$\mu_i = \frac{1}{\#\{j : r(i,j)=1\}}\sum_{j:\,r(i,j)=1} y^{(i,j)}, \qquad \hat{y}^{(i,j)} = w^{(j)}\cdot x^{(i)} + b^{(j)} + \mu_i$$</div>
+      <p class="small">Subtracting each item's average rating means a user with no ratings is predicted near the item average, not near 0.</p></div>
+  </div>
+</section>
+
+<!-- Week 9 -->
+<section id="w9" class="block" aria-labelledby="h-w9">
+  <div class="wrap">
+    <h2 id="h-w9">Week 9: Reinforcement learning, the Bellman equation</h2>
+
+    <div class="formal"><p class="formal-title">Return (discounted reward)</p>
+      <div class="math">$$G = R_1 + \gamma R_2 + \gamma^2 R_3 + \cdots = \sum_{t \ge 1}\gamma^{\,t-1}R_t, \qquad 0 < \gamma \le 1$$</div>
+      <p class="small">$\gamma$ is the discount factor. A small $\gamma$ makes the agent care about the next reward only.</p></div>
+
+    <div class="formal"><p class="formal-title">Policy and Markov property</p>
+      <div class="math">$$\pi : s \mapsto a, \qquad P\big(s' \mid s, a, \text{history}\big) = P\big(s' \mid s, a\big)$$</div>
+      <p class="small">A policy picks an action for each state. Markov means only the current state and action matter for what comes next.</p></div>
+
+    <div class="formal"><p class="formal-title">Bellman equation (deterministic)</p>
+      <div class="math">$$Q(s,a) = R(s) + \gamma\,\max_{a'} Q(s', a')$$</div>
+      <p class="small">The value of an action equals its reward now plus the discounted best value of the next state.</p></div>
+
+    <div class="formal"><p class="formal-title">Bellman equation (stochastic environment)</p>
+      <div class="math">$$Q(s,a) = R(s) + \gamma\,\mathbb{E}_{s'}\!\left[\max_{a'} Q(s', a')\right]$$</div>
+      <p class="small">$\mathbb{E}$ is the average over the random next states.</p></div>
+
+    <div class="formal"><p class="formal-title">Optimal policy and best value</p>
+      <div class="math">$$\pi^*(s) = \arg\max_a Q(s,a), \qquad \max_a Q(s,a) \text{ is the best return from } s$$</div></div>
+
+    <div class="formal"><p class="formal-title">Worked Bellman step (from the rover example)</p>
+      <div class="math">$$Q(2,\leftarrow) = 0 + 0.5\left[0.9\,(100) + 0.1\,(21.25)\right] = 0.5\,(92.125) \approx 46.06$$</div>
+      <p class="small">Stochastic case with misstep probability 0.1.</p></div>
+  </div>
+</section>
+
+<!-- Week 10 -->
+<section id="w10" class="block" aria-labelledby="h-w10">
+  <div class="wrap">
+    <h2 id="h-w10">Week 10: Tokens and embeddings (Part 1 only)</h2>
+
+    <div class="formal"><p class="formal-title">Byte-pair encoding (one merge step)</p>
+      <div class="math">$$\text{merge the adjacent pair } (a,b) \text{ with the highest count, then repeat}$$</div>
+      <p class="small">A rule, not an equation. Start from characters and merge the most frequent pair again and again.</p></div>
+
+    <div class="formal"><p class="formal-title">Embedding lookup</p>
+      <div class="math">$$e_i = E\,o_i, \qquad E \in \mathbb{R}^{d \times V}$$</div>
+      <p class="small">$o_i$ is the one-hot vector of token $i$ (length $V$, the vocabulary size). $e_i$ is its dense vector of length $d$. Standard definition.</p></div>
+
+    <div class="formal"><p class="formal-title">Analogy by vector arithmetic</p>
+      <div class="math">$$\text{king} - \text{man} + \text{woman} \approx \text{queen}$$</div></div>
+
+    <div class="formal"><p class="formal-title">Cosine similarity (standard definition)</p>
+      <div class="math">$$\cos(u,v) = \frac{u\cdot v}{\lVert u\rVert\,\lVert v\rVert}$$</div>
+      <p class="small">Measures how closely two embeddings point in the same direction. Used in similarity tests.</p></div>
+  </div>
+</section>
+
+<!-- Week 11 -->
+<section id="w11" class="block" aria-labelledby="h-w11">
+  <div class="wrap">
+    <h2 id="h-w11">Week 11: Framing, metrics, serving, testing and monitoring</h2>
+
+    <div class="formal"><p class="formal-title">Cost of a forecast with unequal errors</p>
+      <div class="math">$$C(\hat{y}) = c_u\,\max(y - \hat{y},\,0) + c_o\,\max(\hat{y} - y,\,0)$$</div>
+      <p class="small">$c_u$ is the cost of one unit short, $c_o$ the cost of one unit left over. Standard newsvendor form.</p></div>
+
+    <div class="formal"><p class="formal-title">Best forecast is a quantile</p>
+      <div class="math">$$\tau = \frac{c_u}{c_u + c_o}$$</div>
+      <p class="small">The cost-minimizing forecast is the $\tau$-quantile of demand. Example: $c_u = 5$, $c_o = 1$ gives $\tau = 0.833$.</p></div>
+
+    <div class="formal"><p class="formal-title">Mean absolute error</p>
+      <div class="math">$$\text{MAE} = \frac{1}{m}\sum_{i=1}^{m}\big|y^{(i)} - \hat{y}^{(i)}\big|$$</div></div>
+
+    <div class="formal"><p class="formal-title">Latency and throughput of batched prediction</p>
+      <div class="math">$$t(B) = t_0 + t_1 B, \qquad \text{throughput} = \frac{B}{t(B)}$$</div>
+      <p class="small">$t_0$ is the fixed overhead per call, $t_1$ the time per item, $B$ the batch size. With $t_0 = 5$ ms and $t_1 = 0.25$ ms: batch 1 gives 5.25 ms and about 190 per second; batch 32 gives 13 ms and about 2 462 per second.</p></div>
+
+    <div class="formal"><p class="formal-title">8-bit weight quantization</p>
+      <div class="math">$$s = \frac{\max_i |w_i|}{127}, \qquad q_i = \operatorname{round}\!\left(\frac{w_i}{s}\right), \qquad \hat{w}_i = s\,q_i$$</div>
+      <p class="small">The error for each weight is at most $s/2$. Four bytes per weight become one.</p></div>
+
+    <div class="formal"><p class="formal-title">Sample size per arm for an A/B test</p>
+      <div class="math">$$n = \frac{\left(z_{\alpha/2}\sqrt{2\bar{p}(1-\bar{p})} + z_{\beta}\sqrt{p_0(1-p_0) + p_1(1-p_1)}\right)^2}{(p_0 - p_1)^2}, \qquad \bar{p} = \frac{p_0 + p_1}{2}$$</div>
+      <p class="small">$p_0$ is the current rate, $p_1$ the rate you want to detect. With $\alpha = 0.05$ (two-sided) and power 0.8, $z_{\alpha/2} = 1.96$ and $z_\beta = 0.842$.</p></div>
+
+    <div class="formal"><p class="formal-title">Population stability index (drift)</p>
+      <div class="math">$$\text{PSI} = \sum_{\text{bins}} \left(c_b - r_b\right)\ln\frac{c_b}{r_b}$$</div>
+      <p class="small">$r_b$ is the reference fraction in bin $b$, $c_b$ the current fraction. Below 0.1 is stable, 0.1 to 0.2 is watch, above 0.2 is act.</p></div>
+  </div>
+</section>
+
+<!-- Excluded -->
+<section id="excluded" class="block" aria-labelledby="h-ex">
+  <div class="wrap">
+    <h2 id="h-ex">Left out, because the syllabus does not cover them</h2>
+    <p class="small">These formulas appear in the slides but sit outside the syllabus limits in the course protocol. Check with the course if you are unsure.</p>
+    <ul>
+      <li><strong>Week 5:</strong> back-propagation and the chain rule on a computation graph.</li>
+      <li><strong>Week 8 Part 2:</strong> PCA (covariance, projection, reconstruction error) and the two-tower model.</li>
+      <li><strong>Week 9 Part 2:</strong> the Q-learning update, DQN, the epsilon-greedy policy, and the soft target update.</li>
+      <li><strong>Week 10 Part 1 and Part 2:</strong> attention, scaled dot-product attention, positional encoding, multi-head attention, the transformer, temperature and top-p sampling.</li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <p class="small">Formulas come from the week study guides and the lecture slides. Standard definitions are marked as such.</p>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var input = document.getElementById("search");
+    var count = document.getElementById("count");
+    var boxes = Array.prototype.slice.call(document.querySelectorAll(".formal"));
+    function update() {
+      var q = input.value.trim().toLowerCase();
+      var shown = 0;
+      boxes.forEach(function (b) {
+        var hit = !q || b.textContent.toLowerCase().indexOf(q) !== -1;
+        b.hidden = !hit;
+        if (hit) shown++;
+      });
+      count.textContent = q ? shown + " of " + boxes.length + " shown" : "";
+    }
+    input.addEventListener("input", update);
+  })();
+</script>
+<script defer src="study/vendor/katex/katex.min.js"></script>
+<script defer src="study/vendor/katex/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false}]})"></script>
+</body>
+</html>
